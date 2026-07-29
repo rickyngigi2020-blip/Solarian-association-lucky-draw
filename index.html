@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>The Solarian Association 🏛️</title>
+<link rel="icon" href="brand assests/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0c0a06;
+    --card: #18140d;
+    --card-raised: #221c12;
+    --line: rgba(198,153,47,0.16);
+    --gold: #C6992F;
+    --gold-bright: #F2CE6B;
+    --gold-dim: #7a5e22;
+    --steel: #9AA1A8;
+    --parchment: #E8DEC0;
+    --verdigris: #4C9A6A;
+    --oxblood: #A8402F;
+    --text: #EDE7D8;
+    --muted: #8C8370;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(120% 90% at 50% -10%, rgba(198,153,47,0.10) 0%, transparent 55%),
+      radial-gradient(1px 1px at 6% 48%, rgba(242,206,107,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 32% 64%, rgba(232,222,192,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 42%, rgba(242,206,107,0.26) 0%, transparent 100%),
+      radial-gradient(1px 1px at 82% 78%, rgba(232,222,192,0.16) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 88%, rgba(242,206,107,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    text-align: center;
+    padding: 20px 0 16px;
+  }
+  .crest {
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 14px;
+    border-radius: 22px;
+    padding: 6px;
+    background: linear-gradient(150deg, var(--gold-bright), var(--gold-dim));
+    box-shadow:
+      0 2px 5px rgba(0,0,0,0.5),
+      0 10px 24px -10px rgba(198,153,47,0.5);
+  }
+  .crest img {
+    width: 100%;
+    height: 100%;
+    border-radius: 17px;
+    object-fit: cover;
+    display: block;
+    border: 2px solid var(--void);
+  }
+  .header h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1.85rem;
+    letter-spacing: 1.5px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold) 55%, var(--gold-dim));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+  }
+  .header .subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+    font-size: 0.72rem;
+    margin-top: 6px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+  .pot-badge {
+    display: inline-block;
+    margin-top: 16px;
+    background: linear-gradient(180deg, var(--card-raised), var(--card));
+    border: 1px solid var(--line);
+    padding: 8px 26px;
+    clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--gold-bright);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 10px 20px -12px rgba(198,153,47,0.35);
+  }
+
+  .tabs {
+    display: flex;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 4px;
+    margin: 20px 0 0;
+    border: 1px solid var(--line);
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--muted);
+    transition: color 0.2s, background-color 0.2s, transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+    letter-spacing: 0.4px;
+  }
+  .tab:hover { color: var(--text); }
+  .tab:focus-visible, .draw-btn:focus-visible, .close-btn:focus-visible, .member-chip:focus-visible, select:focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color: #1a1204;
+    box-shadow: 0 4px 14px -4px rgba(198,153,47,0.45);
+  }
+
+  .panel { display: none; margin-top: 20px; }
+  .panel.active { display: block; }
+
+  .section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .member-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .member-chip {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), border-color 0.2s, background-color 0.2s;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  }
+  .member-chip:hover { transform: translateY(-2px); border-color: rgba(198,153,47,0.4); }
+  .member-chip.paid {
+    border-color: rgba(76,154,106,0.55);
+    background: rgba(76,154,106,0.08);
+  }
+  .member-chip.paid::after {
+    content: '✓';
+    position: absolute;
+    top: 4px; right: 6px;
+    font-size: 0.65rem;
+    color: var(--verdigris);
+    font-weight: 900;
+  }
+  .member-chip .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    border: 1px solid rgba(242,206,107,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 6px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #1a1204;
+  }
+  .member-chip.paid .avatar {
+    background: linear-gradient(135deg, #5fb582, #2f6b48);
+    border-color: rgba(76,154,106,0.5);
+    color: #eafff2;
+  }
+  .member-chip .mname {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .member-chip input {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    width: 100%;
+    text-align: center;
+    outline: none;
+    cursor: pointer;
+  }
+  .member-chip input:focus {
+    border-bottom: 1px solid var(--gold);
+    cursor: text;
+  }
+
+  .paid-count {
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .paid-count span { color: var(--verdigris); font-weight: 700; }
+
+  .game-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 14px 28px -18px rgba(0,0,0,0.6);
+  }
+  .game-card h3 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.5px;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+  }
+  .game-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .game-month {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--steel);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .draw-area {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px 20px 28px;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 20px 40px -24px rgba(0,0,0,0.7);
+  }
+  .draw-area::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(198,153,47,0.16) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .slot {
+    position: relative;
+    margin: 4px auto 24px;
+    max-width: 300px;
+  }
+  .slot__outer {
+    padding: 6px;
+    border-radius: 18px;
+    background: linear-gradient(150deg, var(--gold-bright), var(--gold-dim));
+    box-shadow:
+      0 2px 5px rgba(0,0,0,0.5),
+      0 14px 30px -12px rgba(198,153,47,0.5);
+  }
+  .slot__inner {
+    background: var(--void);
+    border-radius: 13px;
+    height: 68px;
+    overflow: hidden;
+    position: relative;
+  }
+  .slot__fade {
+    position: absolute;
+    left: 0; right: 0;
+    height: 20px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .slot__fade--top { top: 0; background: linear-gradient(180deg, var(--void), transparent); }
+  .slot__fade--bottom { bottom: 0; background: linear-gradient(0deg, var(--void), transparent); }
+  .reel { width: 100%; will-change: transform; }
+  .reel > div {
+    height: 68px;
+    line-height: 68px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+    text-align: center;
+    color: var(--gold-bright);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform: translate3d(0,0,0);
+  }
+
+  .draw-btn {
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+    color: #1a1204;
+    border: 1px solid rgba(242,206,107,0.6);
+    border-radius: 14px;
+    padding: 16px 40px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 2.5px;
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.3) inset,
+      0 4px 20px -4px rgba(198,153,47,0.5);
+    width: 100%;
+  }
+  .draw-btn:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 10px 28px -6px rgba(198,153,47,0.6); }
+  .draw-btn:active { transform: scale(0.97) translateY(0); }
+  .draw-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .draw-warning {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--oxblood);
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  .draw-ok {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--verdigris);
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .winner-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(4,3,1,0.88);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .winner-overlay.show {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .winner-box {
+    background: linear-gradient(160deg, #1c160c, #100d07);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 40px 32px 32px;
+    text-align: center;
+    max-width: 340px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 0 0 4px var(--void), 0 0 0 5px var(--line), 0 30px 60px -20px rgba(0,0,0,0.7);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .winner-box::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(198,153,47,0.35);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .confetti-row {
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+  }
+
+  .winner-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .winner-name {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 2.4rem;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold) 60%, var(--gold-dim));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .winner-amount {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--verdigris);
+    margin: 12px 0 20px;
+  }
+  .winner-game {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  .close-btn {
+    background: transparent;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold-bright);
+    border-radius: 10px;
+    padding: 12px 32px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .close-btn:hover { background: rgba(198,153,47,0.1); border-color: var(--gold); transform: translateY(-1px); }
+  .close-btn:active { transform: translateY(0); }
+
+  .history-list { display: flex; flex-direction: column; gap: 1px; background: var(--line); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .history-item {
+    background: var(--card);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .history-icon {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    border: 1px solid rgba(242,206,107,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+  .history-info { flex: 1; }
+  .history-info .hname { font-weight: 800; font-size: 0.92rem; }
+  .history-info .hmeta { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--muted); margin-top: 3px; letter-spacing: 0.2px; }
+  .history-amount { font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: var(--verdigris); font-size: 0.9rem; }
+  .empty-history {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 40px 0;
+    background: var(--card);
+  }
+
+  .month-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+  }
+  .month-selector select {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    outline: none;
+    cursor: pointer;
+  }
+  .month-selector select option { background: #17140d; }
+  .month-emoji { font-size: 1.1rem; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="crest"><img src="brand assests/logo.jpg" alt="The Solarian Association crest"></div>
+    <h1>The Solarian Association</h1>
+    <div class="subtitle">Monthly Lucky Draw System</div>
+    <div class="pot-badge">🏆 Lucky Pot: KES 6,000</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('members')">👥 Members</div>
+    <div class="tab" onclick="switchTab('draw')">🎯 Draw</div>
+    <div class="tab" onclick="switchTab('games')">🎮 Games</div>
+    <div class="tab" onclick="switchTab('history')">📋 History</div>
+  </div>
+
+  <!-- MEMBERS PANEL -->
+  <div class="panel active" id="panel-members">
+    <div class="section-title">Tap name to edit • Tap card to mark paid</div>
+    <div class="member-grid" id="memberGrid"></div>
+    <div class="paid-count">
+      <span id="paidCount">0</span> of 13 members paid this month
+    </div>
+  </div>
+
+  <!-- DRAW PANEL -->
+  <div class="panel" id="panel-draw">
+    <div class="draw-area">
+      <div class="slot" id="slotWrap">
+        <div class="slot__outer">
+          <div class="slot__inner">
+            <div class="slot__fade slot__fade--top"></div>
+            <div class="reel" id="reel"><div>Ready?</div></div>
+            <div class="slot__fade slot__fade--bottom"></div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:0.82rem; color:var(--muted); margin-bottom:20px; line-height:1.6;">
+        Only <strong style="color:var(--text)">paid members</strong> enter the draw.<br>
+        Mark payments in the Members tab first.
+      </div>
+      <button class="draw-btn" id="drawBtn" onclick="runDraw()">🎲 DRAW WINNER</button>
+      <div id="drawStatus" class="draw-warning" style="display:none;"></div>
+    </div>
+    <div class="game-card" style="background: linear-gradient(180deg, var(--card-raised), var(--card)); border-color: var(--line);">
+      <div class="game-month">This Month's Activity</div>
+      <h3 id="currentGameName">—</h3>
+      <p id="currentGameDesc">Select a month in the Games tab to load this month's activity.</p>
+    </div>
+  </div>
+
+  <!-- GAMES PANEL -->
+  <div class="panel" id="panel-games">
+    <div class="month-selector">
+      <span class="month-emoji">📅</span>
+      <select id="monthSelect" onchange="loadGame()">
+        <option value="0">Month 1 — Hidden Card Draw</option>
+        <option value="1">Month 2 — Dice Showdown</option>
+        <option value="2">Month 3 — Balloon Pop</option>
+        <option value="3">Month 4 — Mystery Number</option>
+        <option value="4">Month 5 — Coin Elimination</option>
+        <option value="5">Month 6 — Lucky Envelope</option>
+        <option value="6">Month 7 — Odd One Out (Mora)</option>
+        <option value="7">Month 8 — Pick the Stone</option>
+        <option value="8">Month 9 — Bottle Spin</option>
+        <option value="9">Month 10 — Straw Length Draw</option>
+        <option value="10">Month 11 — Alphabet Scramble</option>
+        <option value="11">Month 12 — Champion's Choice</option>
+      </select>
+    </div>
+    <div class="game-card" id="gameDetailCard">
+      <div class="game-month" id="gameMonthLabel"></div>
+      <h3 id="gameTitle"></h3>
+      <p id="gameDesc" style="margin-top:8px;"></p>
+      <p id="gameHybrid" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line); font-size:0.78rem;"></p>
+    </div>
+    <button class="draw-btn" onclick="setCurrentGame()" style="margin-top:4px;">✅ USE THIS MONTH'S GAME</button>
+  </div>
+
+  <!-- HISTORY PANEL -->
+  <div class="panel" id="panel-history">
+    <div class="section-title">Past Winners</div>
+    <div class="history-list" id="historyList">
+      <div class="empty-history">🎯 No draws yet.<br>Run your first draw to see history here.</div>
+    </div>
+    <button class="close-btn" id="clearHistoryBtn" style="width:100%; margin-top:14px; border-color:var(--oxblood); color:var(--oxblood);" onclick="clearHistory()">🗑️ Clear History</button>
+  </div>
+</div>
+
+<!-- Winner Overlay -->
+<div class="winner-overlay" id="winnerOverlay">
+  <div class="winner-box">
+    <div class="confetti-row">🎉 🏆 🎉</div>
+    <div class="winner-label">Lucky Draw Winner</div>
+    <div class="winner-name" id="winnerName">—</div>
+    <div class="winner-amount">KES 6,000 🎊</div>
+    <div class="winner-game" id="winnerGame"></div>
+    <button class="close-btn" onclick="closeWinner()">Close & Record</button>
+  </div>
+</div>
+
+<script>
+const defaultNames = [
+  'Member 1','Member 2','Member 3','Member 4','Member 5',
+  'Member 6','Member 7','Member 8','Member 9','Member 10',
+  'Member 11','Member 12','Member 13'
+];
+
+let members = JSON.parse(localStorage.getItem('chamaMembers') || 'null') ||
+  defaultNames.map((n,i) => ({ id:i, name:n, paid:false }));
+
+let history = JSON.parse(localStorage.getItem('chamaHistory') || '[]');
+let currentGame = JSON.parse(localStorage.getItem('chamaCurrentGame') || 'null');
+let pendingWinner = null;
+
+const games = [
+  { name: '🃏 Hidden Card Draw', month: 'Month 1', desc: 'Write numbers 1–13 on pieces of paper, fold them, and mix in a bowl. Everyone picks one blind. One pre-selected number wins.', hybrid: '📱 Online members call out a number 1–13; a physical member picks a slip on their behalf.' },
+  { name: '🎲 Dice Showdown', month: 'Month 2', desc: 'Everyone rolls a single die once. Highest roll wins. Ties re-roll until one person stands. No skill — pure dice.', hybrid: '📱 Online members roll using a dice app and share their screen to show the result.' },
+  { name: '🎈 Balloon Pop', month: 'Month 3', desc: 'Stuff one winning slip inside one balloon out of 13. Inflate all, mix them up. Everyone picks and pops. Whoever gets the slip wins.', hybrid: '📱 Host assigns online members a balloon by number before popping starts.' },
+  { name: '🔢 Mystery Number', month: 'Month 4', desc: 'Treasurer secretly writes a number between 1–50 before the meeting. Everyone guesses once. Closest guess wins. Ties go to whoever guessed first.', hybrid: '📱 Online members submit their guess in the group chat before the reveal.' },
+  { name: '🪙 Coin Elimination', month: 'Month 5', desc: 'Each person calls heads or tails, then a coin is flipped. Those who called wrong are eliminated. Keep going until one person remains.', hybrid: '📱 Online members call their choice verbally on the video call each round.' },
+  { name: '🎁 Lucky Envelope', month: 'Month 6', desc: 'Prepare 13 envelopes — 12 empty, 1 with a "Winner" slip. Shuffle face down. Each member picks one. Open all together.', hybrid: '📱 Host assigns envelope numbers to online members, then opens them on camera.' },
+  { name: '✋ Odd One Out (Mora)', month: 'Month 7', desc: 'Everyone holds out 1 or 2 fingers simultaneously. Count total — odd means 1-finger people advance, even means 2-finger people advance. Repeat until one remains.', hybrid: '📱 Online members hold their fingers up to the camera on the count of three.' },
+  { name: '🧲 Pick the Stone', month: 'Month 8', desc: 'Place 13 stones or bottle caps face down on a table. Mark the underside of one. Everyone picks one without peeking. Flip all together — marked one wins.', hybrid: '📱 Host assigns stones by position (left to right) to online members before flipping.' },
+  { name: '🎯 Bottle Spin', month: 'Month 9', desc: 'Everyone sits in a circle. Spin a bottle in the centre. Whoever it points to when it stops wins. One clean spin — no replays unless it lands between two people.', hybrid: '📱 Online members are assigned seats in the circle. Host points camera at the spin.' },
+  { name: '📏 Straw Length Draw', month: 'Month 10', desc: 'Cut straws to different lengths, conceal them in your fist so all look the same height sticking up. Everyone pulls one. Longest straw wins.', hybrid: '📱 Host holds the straws up. Online members call a position number (1–13) to claim theirs.' },
+  { name: '🔡 Alphabet Scramble', month: 'Month 11', desc: "Write all 13 members' initials on slips, fold and mix in a bowl. The youngest person in the group draws one slip without looking. That name wins.", hybrid: '📱 The draw is done physically and shown live on camera. Online members watch.' },
+  { name: "🏆 Champion's Choice", month: 'Month 12', desc: "Group votes on their favourite game from the past 11 months, then replays it as the year's grand finale.", hybrid: '📱 Vote is collected via group chat poll. Then use the hybrid rules for the chosen game.' }
+];
+
+function init() {
+  slot = new Slot({ reelContainerSelector: '#reel', itemHeight: 68, maxReelItems: 24 });
+  renderMembers();
+  renderHistory();
+  loadGame();
+  if (currentGame) {
+    document.getElementById('currentGameName').textContent = currentGame.name;
+    document.getElementById('currentGameDesc').textContent = currentGame.desc;
+  }
+  const idx = Math.min(history.length, 11);
+  document.getElementById('monthSelect').value = idx;
+  loadGame();
+}
+
+function save() {
+  localStorage.setItem('chamaMembers', JSON.stringify(members));
+  localStorage.setItem('chamaHistory', JSON.stringify(history));
+  localStorage.setItem('chamaCurrentGame', JSON.stringify(currentGame));
+}
+
+function renderMembers() {
+  const grid = document.getElementById('memberGrid');
+  grid.innerHTML = members.map(m => `
+    <div class="member-chip ${m.paid ? 'paid' : ''}" onclick="togglePaid(${m.id})">
+      <div class="avatar">${getInitials(m.name)}</div>
+      <input class="mname" value="${m.name}" onclick="event.stopPropagation()" onchange="renameMember(${m.id}, this.value)" onblur="renameMember(${m.id}, this.value)" />
+    </div>
+  `).join('');
+  document.getElementById('paidCount').textContent = members.filter(m => m.paid).length;
+}
+
+function getInitials(name) {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  const first = parts[0][0];
+  const last = parts[parts.length - 1];
+  const lastPart = /^\d+$/.test(last) ? last : last[0];
+  return (first + lastPart).toUpperCase();
+}
+
+function togglePaid(id) {
+  members = members.map(m => m.id === id ? {...m, paid: !m.paid} : m);
+  save(); renderMembers();
+}
+
+function renameMember(id, val) {
+  if (!val.trim()) return;
+  members = members.map(m => m.id === id ? {...m, name: val.trim()} : m);
+  save(); renderMembers();
+}
+
+// Cryptographically secure, unbiased random index in [0, length).
+// Uses crypto.getRandomValues (real hardware entropy) instead of Math.random(),
+// and rejection sampling so every index has exactly equal probability.
+function secureRandomIndex(length) {
+  const range = 0x100000000; // 2^32
+  const limit = range - (range % length);
+  const buf = new Uint32Array(1);
+  let x;
+  do {
+    crypto.getRandomValues(buf);
+    x = buf[0];
+  } while (x >= limit);
+  return x % length;
+}
+
+// Fisher-Yates shuffle using the secure RNG above — powers the reel below.
+function secureShuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = secureRandomIndex(i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Slot-machine reel, modeled on icelam/random-name-picker's Slot.ts:
+// build a long strip of shuffled entries, animate it scrolling upward with
+// a mid-spin blur, and whatever lands last (in view) is the winner — but
+// the shuffle itself uses our crypto-secure secureShuffle() above instead
+// of Math.random() for stronger fairness guarantees.
+class Slot {
+  constructor({ reelContainerSelector, itemHeight = 68, maxReelItems = 24 }) {
+    this.reelContainer = document.querySelector(reelContainerSelector);
+    this.itemHeight = itemHeight;
+    this.maxReelItems = maxReelItems;
+    this.reelAnimation = this.reelContainer.animate(
+      [
+        { transform: 'none', filter: 'blur(0)' },
+        { filter: 'blur(2px)', offset: 0.5 },
+        { transform: `translateY(-${(maxReelItems - 1) * itemHeight}px)`, filter: 'blur(0)' }
+      ],
+      { duration: maxReelItems * 100, easing: 'ease-in-out', iterations: 1 }
+    );
+    this.reelAnimation.cancel();
+  }
+
+  async spin(pool) {
+    let reelItems = secureShuffle(pool);
+    while (reelItems.length < this.maxReelItems) {
+      reelItems = reelItems.concat(secureShuffle(pool));
+    }
+    reelItems = reelItems.slice(0, this.maxReelItems);
+    const winner = reelItems[reelItems.length - 1];
+
+    this.reelContainer.innerHTML = '';
+    const fragment = document.createDocumentFragment();
+    reelItems.forEach((member) => {
+      const div = document.createElement('div');
+      div.textContent = member.name;
+      fragment.appendChild(div);
+    });
+    this.reelContainer.appendChild(fragment);
+
+    const finished = new Promise((resolve) => { this.reelAnimation.onfinish = resolve; });
+    this.reelAnimation.currentTime = 0;
+    this.reelAnimation.play();
+    await finished;
+    this.reelAnimation.finish();
+
+    return winner;
+  }
+}
+
+let slot;
+
+async function runDraw() {
+  const eligible = members.filter(m => m.paid);
+  const status = document.getElementById('drawStatus');
+  if (eligible.length < 2) {
+    status.style.display = 'block';
+    status.className = 'draw-warning';
+    status.textContent = `⚠️ At least 2 paid members needed. Only ${eligible.length} marked as paid.`;
+    return;
+  }
+  status.style.display = 'none';
+  const btn = document.getElementById('drawBtn');
+  btn.disabled = true;
+  btn.textContent = '🎲 Drawing...';
+
+  const winner = await slot.spin(eligible);
+
+  btn.disabled = false;
+  btn.textContent = '🎲 DRAW WINNER';
+  pendingWinner = winner;
+  showWinner(winner);
+}
+
+function showWinner(winner) {
+  document.getElementById('winnerName').textContent = winner.name;
+  document.getElementById('winnerGame').textContent = currentGame ? `via ${currentGame.name}` : 'Lucky Draw';
+  document.getElementById('winnerOverlay').classList.add('show');
+}
+
+function closeWinner() {
+  if (!pendingWinner) return;
+  const now = new Date();
+  history.unshift({
+    name: pendingWinner.name,
+    game: currentGame ? currentGame.name : 'Lucky Draw',
+    date: now.toLocaleDateString('en-KE', { day:'numeric', month:'short', year:'numeric' }),
+    month: `Month ${history.length + 1}`
+  });
+  members = members.map(m => ({...m, paid: false}));
+  pendingWinner = null;
+  save();
+  renderMembers();
+  renderHistory();
+  document.getElementById('winnerOverlay').classList.remove('show');
+}
+
+function loadGame() {
+  const idx = parseInt(document.getElementById('monthSelect').value);
+  const g = games[idx];
+  document.getElementById('gameMonthLabel').textContent = g.month;
+  document.getElementById('gameTitle').textContent = g.name;
+  document.getElementById('gameDesc').textContent = g.desc;
+  document.getElementById('gameHybrid').textContent = g.hybrid;
+}
+
+function setCurrentGame() {
+  const idx = parseInt(document.getElementById('monthSelect').value);
+  currentGame = games[idx];
+  save();
+  document.getElementById('currentGameName').textContent = currentGame.name;
+  document.getElementById('currentGameDesc').textContent = currentGame.desc;
+  switchTab('draw');
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  if (!history.length) {
+    list.innerHTML = '<div class="empty-history">🎯 No draws yet.<br>Run your first draw to see history here.</div>';
+    return;
+  }
+  list.innerHTML = history.map(h => `
+    <div class="history-item">
+      <div class="history-icon">🏆</div>
+      <div class="history-info">
+        <div class="hname">${h.name}</div>
+        <div class="hmeta">${h.month} · ${h.game} · ${h.date}</div>
+      </div>
+      <div class="history-amount">KES 6,000</div>
+    </div>
+  `).join('');
+}
+
+function clearHistory() {
+  if (!history.length) return;
+  if (!confirm('Clear all draw history? This cannot be undone.')) return;
+  history = [];
+  save();
+  renderHistory();
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.classList.toggle('active', ['members','draw','games','history'][i] === name);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`panel-${name}`).classList.add('active');
+}
+
+init();
+</script>
+</body>
+</html>
