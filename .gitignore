@@ -1,2 +1,17 @@
 node_modules/
 temporary screenshots/
+
+# Secrets: never commit
+.env
+**/.env
+client_secret*.json
+
+# Separate projects kept in this folder (not part of the lucky draw site)
+bcom-study-hub/
+BComStudyHub/
+screenshot-to-code/
+mcq-work-scripts/
+brand assests/brand assets for find fundi/
+RESUME-BCOM-MCQ.md
+oracle-always-free-instance-setup.md
+lucky draw html
